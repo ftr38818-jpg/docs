@@ -34,4 +34,4 @@ jobs:
           SHARDS: "6"
           MAX_RUNTIME: "19500"
           REFRESH: "30"
-        run: python main.py
+        run: python local.py
