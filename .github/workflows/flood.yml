@@ -6,8 +6,6 @@ on:
       target:
         description: "domaine cible"
         default: "alberto4512.duckdns.org"
-  schedule:
-    - cron: "0 */6 * * *"
 
 concurrency:
   group: flood
