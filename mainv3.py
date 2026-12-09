@@ -17,7 +17,7 @@ import threading
 import time
 
 # ------------------------- CONFIG -------------------------
-TARGET = os.environ.get("TARGET", "193.253.37.14")
+TARGET = os.environ.get("TARGET", "92.184.124.224")
 SHARD = int(os.environ.get("SHARD", "0"))
 SHARDS = max(1, int(os.environ.get("SHARDS", "1")))
 MAX_RUNTIME = int(os.environ.get("MAX_RUNTIME", "18000"))   # 5h pile
