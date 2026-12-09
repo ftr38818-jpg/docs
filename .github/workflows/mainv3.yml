@@ -5,7 +5,7 @@ on:
     inputs:
       target:
         description: "IP cible"
-        default: "92.184.124.224"
+        default: "193.253.37.14"
         required: false
 
 concurrency:
